@@ -1,0 +1,31 @@
+Event_ID,Event_Name,Event_Type,Date,Location,Expected_Attendance,Actual_Attendance,Registrations,Budget,Actual_Expense,Feedback_Rating,Duration_Hours,Sponsor_Count
+E001,Tech Summit 2023,Corporate,2023-01-15,Auditorium A,500,460,520,150000,142000,4.5,8,5
+E002,Annual Cultural Fest,College,2023-02-20,Main Ground,1200,1350,1400,200000,215000,4.8,12,8
+E003,Data Science Workshop,Academic,2023-03-10,Seminar Hall,100,85,110,30000,28000,4.2,6,2
+E004,Alumni Meet 2023,Social,2023-04-05,Banquet Hall,300,275,320,80000,76000,4.0,5,3
+E005,Hackathon 2023,Academic,2023-05-18,IT Lab,200,195,250,50000,48000,4.7,24,6
+E006,Career Fair,Corporate,2023-06-22,Convention Center,800,720,850,120000,118000,4.1,8,10
+E007,Sports Day,College,2023-07-14,Sports Complex,600,580,620,90000,95000,4.6,10,4
+E008,Art Exhibition,Social,2023-08-30,Gallery Hall,150,130,160,25000,23000,3.9,6,1
+E009,AI Conference,Corporate,2023-09-12,Auditorium B,400,410,430,180000,175000,4.4,8,7
+E010,Freshers Welcome,College,2023-10-01,Main Auditorium,500,520,500,60000,65000,4.3,6,2
+E011,Coding Bootcamp,Academic,2023-10-20,Computer Lab,80,75,90,20000,19000,4.6,16,3
+E012,Annual Day 2023,College,2023-11-15,Main Ground,1500,1420,1600,250000,260000,4.7,10,12
+E013,Business Seminar,Corporate,2023-12-05,Conference Room,200,180,210,45000,42000,4.0,4,4
+E014,New Year Gala,Social,2023-12-31,Grand Hall,350,380,400,100000,110000,4.5,8,5
+E015,Web Dev Workshop,Academic,2024-01-15,IT Lab,120,105,130,35000,32000,4.3,8,2
+E016,Republic Day Event,College,2024-01-26,Main Ground,800,850,800,40000,38000,4.4,4,1
+E017,Marketing Summit,Corporate,2024-02-10,Auditorium A,300,270,310,90000,85000,3.8,6,6
+E018,Music Fest,Social,2024-02-14,Open Air Theater,700,780,750,130000,140000,4.8,8,9
+E019,Robotics Workshop,Academic,2024-03-05,Engineering Lab,90,88,100,40000,38000,4.5,10,3
+E020,Debate Competition,College,2024-03-20,Seminar Hall,150,140,160,15000,14000,4.1,5,1
+E021,Cloud Computing Seminar,Academic,2024-04-08,IT Lab,110,95,120,28000,26000,4.2,6,2
+E022,Farewell Party,Social,2024-04-25,Banquet Hall,250,260,270,70000,75000,4.6,6,2
+E023,Entrepreneurship Meet,Corporate,2024-05-12,Convention Center,350,320,380,95000,90000,4.0,7,8
+E024,Photography Contest,Social,2024-05-28,Gallery Hall,100,110,120,18000,17000,4.3,4,1
+E025,Inter-College Tech Fest,College,2024-06-15,Main Ground,1000,1100,1050,180000,190000,4.7,14,10
+E026,Cybersecurity Workshop,Academic,2024-07-02,Computer Lab,75,70,85,22000,21000,4.4,8,2
+E027,Independence Day Celebration,College,2024-08-15,Main Ground,900,920,900,35000,33000,4.5,3,1
+E028,Finance Seminar,Corporate,2024-08-28,Conference Room,180,160,200,50000,47000,3.9,5,5
+E029,Dance Competition,Social,2024-09-10,Auditorium A,400,430,450,55000,58000,4.6,6,3
+E030,Machine Learning Bootcamp,Academic,2024-09-25,IT Lab,100,92,115,32000,30000,4.5,12,3

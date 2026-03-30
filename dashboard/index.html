@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Insights - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-chart-line"></i>
+            <span>Event Insights</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active" data-section="overview">
+                <i class="fas fa-th-large"></i> Overview
+            </a>
+            <a href="#analytics" class="nav-link" data-section="analytics">
+                <i class="fas fa-chart-bar"></i> Analytics
+            </a>
+            <a href="#trends" class="nav-link" data-section="trends">
+                <i class="fas fa-chart-area"></i> Trends
+            </a>
+            <a href="#comparison" class="nav-link" data-section="comparison">
+                <i class="fas fa-balance-scale"></i> Comparison
+            </a>
+            <a href="#data" class="nav-link" data-section="data">
+                <i class="fas fa-database"></i> Event Data
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>Pari Sharma</p>
+            <p class="small">BCA Sem-VI Project</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">Dashboard</h1>
+            <div class="topbar-right">
+                <div class="filter-group">
+                    <label for="typeFilter"><i class="fas fa-filter"></i> Event Type:</label>
+                    <select id="typeFilter">
+                        <option value="All">All Types</option>
+                        <option value="Academic">Academic</option>
+                        <option value="College">College</option>
+                        <option value="Corporate">Corporate</option>
+                        <option value="Social">Social</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section: Overview -->
+        <section id="overview" class="section active">
+            <div class="cards">
+                <div class="card card-gradient-1">
+                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="card-info">
+                        <p class="card-label">Total Events</p>
+                        <h2 class="card-value counter" data-target="0" id="total-events">0</h2>
+                    </div>
+                </div>
+                <div class="card card-gradient-2">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <div class="card-info">
+                        <p class="card-label">Total Attendance</p>
+                        <h2 class="card-value counter" data-target="0" id="total-attendance">0</h2>
+                    </div>
+                </div>
+                <div class="card card-gradient-3">
+                    <div class="card-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+                    <div class="card-info">
+                        <p class="card-label">Total Expenses</p>
+                        <h2 class="card-value" id="total-expense">Rs. 0</h2>
+                    </div>
+                </div>
+                <div class="card card-gradient-4">
+                    <div class="card-icon"><i class="fas fa-star"></i></div>
+                    <div class="card-info">
+                        <p class="card-label">Avg Rating</p>
+                        <h2 class="card-value" id="avg-rating">0</h2>
+                    </div>
+                </div>
+                <div class="card card-gradient-5">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="card-info">
+                        <p class="card-label">Attendance Rate</p>
+                        <h2 class="card-value" id="attendance-rate">0%</h2>
+                    </div>
+                </div>
+                <div class="card card-gradient-6">
+                    <div class="card-icon"><i class="fas fa-coins"></i></div>
+                    <div class="card-info">
+                        <p class="card-label">Budget Utilization</p>
+                        <h2 class="card-value" id="budget-util">0%</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick charts row -->
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Event Type Distribution</h3>
+                        <span class="chart-badge">Overview</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="typePieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Attendance by Event Type</h3>
+                        <span class="chart-badge">Summary</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="attendanceBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Events -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Top 5 Events by Attendance</h3>
+                    <span class="chart-badge">Ranking</span>
+                </div>
+                <div class="top-events" id="top-events"></div>
+            </div>
+        </section>
+
+        <!-- Section: Analytics -->
+        <section id="analytics" class="section">
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Budget vs Actual Expense</h3>
+                        <div class="chart-actions">
+                            <button class="btn-sm active" data-chart="budgetChart" data-type="bar">Bar</button>
+                            <button class="btn-sm" data-chart="budgetChart" data-type="radar">Radar</button>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Cost Per Attendee</h3>
+                        <span class="chart-badge">Efficiency</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Feedback Ratings Distribution</h3>
+                    <span class="chart-badge">Quality</span>
+                </div>
+                <div class="chart-body chart-body-wide">
+                    <canvas id="feedbackChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Trends -->
+        <section id="trends" class="section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Attendance Trend Over Time</h3>
+                    <span class="chart-badge">Timeline</span>
+                </div>
+                <div class="chart-body chart-body-wide">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Registrations vs Actual Attendance</h3>
+                        <span class="chart-badge">Conversion</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Monthly Event Frequency</h3>
+                        <span class="chart-badge">Pattern</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Comparison -->
+        <section id="comparison" class="section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Event Type Comparison - Radar</h3>
+                    <span class="chart-badge">Multi-Metric</span>
+                </div>
+                <div class="chart-body chart-body-wide">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sponsor Count vs Feedback Rating</h3>
+                        <span class="chart-badge">Correlation</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="sponsorChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Duration vs Attendance</h3>
+                        <span class="chart-badge">Correlation</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="durationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Data Table -->
+        <section id="data" class="section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>All Events</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search events...">
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="event-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="Event_Name">Event Name <i class="fas fa-sort"></i></th>
+                                <th data-sort="Event_Type">Type <i class="fas fa-sort"></i></th>
+                                <th data-sort="Date">Date <i class="fas fa-sort"></i></th>
+                                <th data-sort="Actual_Attendance">Attendance <i class="fas fa-sort"></i></th>
+                                <th data-sort="Registrations">Registrations <i class="fas fa-sort"></i></th>
+                                <th data-sort="Actual_Expense">Expense <i class="fas fa-sort"></i></th>
+                                <th data-sort="Feedback_Rating">Rating <i class="fas fa-sort"></i></th>
+                                <th>Att. Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Event Insights &copy; 2024 | Data-Driven Event Planning and Analysis System | Pari Sharma - BCA Sem-VI</p>
+        </footer>
+    </div>
+
+    <script>
+    // ── Global State ──────────────────────────────────────
+    let allEvents = [];
+    let filteredEvents = [];
+    let charts = {};
+
+    const COLORS = {
+        Academic: { bg: 'rgba(46, 204, 113, 0.8)', border: '#2ecc71' },
+        College:  { bg: 'rgba(52, 152, 219, 0.8)', border: '#3498db' },
+        Corporate:{ bg: 'rgba(231, 76, 60, 0.8)',  border: '#e74c3c' },
+        Social:   { bg: 'rgba(243, 156, 18, 0.8)', border: '#f39c12' },
+    };
+
+    const GRADIENTS = [
+        ['#667eea', '#764ba2'],
+        ['#f093fb', '#f5576c'],
+        ['#4facfe', '#00f2fe'],
+        ['#43e97b', '#38f9d7'],
+        ['#fa709a', '#fee140'],
+        ['#a18cd1', '#fbc2eb'],
+    ];
+
+    // ── Init ──────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch('/api/events')
+            .then(r => r.json())
+            .then(events => {
+                allEvents = events.map(e => ({
+                    ...e,
+                    Date: new Date(e.Date),
+                    Attendance_Rate: (e.Actual_Attendance / e.Expected_Attendance * 100).toFixed(1),
+                    Budget_Utilization: (e.Actual_Expense / e.Budget * 100).toFixed(1),
+                    Cost_Per_Attendee: (e.Actual_Expense / e.Actual_Attendance).toFixed(0),
+                }));
+                filteredEvents = [...allEvents];
+                updateDashboard();
+            });
+
+        setupNavigation();
+        setupSidebar();
+        setupFilter();
+        setupSearch();
+        setupTableSort();
+    });
+
+    // ── Navigation ────────────────────────────────────────
+    function setupNavigation() {
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+                document.querySelector('.page-title').textContent =
+                    link.textContent.trim().charAt(0).toUpperCase() + link.textContent.trim().slice(1);
+            });
+        });
+    }
+
+    function setupSidebar() {
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.querySelector('.main-content').classList.toggle('expanded');
+        });
+    }
+
+    // ── Filter ────────────────────────────────────────────
+    function setupFilter() {
+        document.getElementById('typeFilter').addEventListener('change', (e) => {
+            const val = e.target.value;
+            filteredEvents = val === 'All' ? [...allEvents] : allEvents.filter(ev => ev.Event_Type === val);
+            updateDashboard();
+        });
+    }
+
+    // ── Search ────────────────────────────────────────────
+    function setupSearch() {
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#table-body tr');
+            rows.forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+    }
+
+    // ── Table Sort ────────────────────────────────────────
+    function setupTableSort() {
+        let sortDir = {};
+        document.querySelectorAll('th[data-sort]').forEach(th => {
+            th.style.cursor = 'pointer';
+            th.addEventListener('click', () => {
+                const key = th.dataset.sort;
+                sortDir[key] = !sortDir[key];
+                filteredEvents.sort((a, b) => {
+                    let va = a[key], vb = b[key];
+                    if (typeof va === 'string') return sortDir[key] ? va.localeCompare(vb) : vb.localeCompare(va);
+                    return sortDir[key] ? va - vb : vb - va;
+                });
+                renderTable();
+            });
+        });
+    }
+
+    // ── Update Everything ─────────────────────────────────
+    function updateDashboard() {
+        updateCards();
+        renderTable();
+        renderTopEvents();
+        renderAllCharts();
+    }
+
+    // ── Cards with Animation ──────────────────────────────
+    function updateCards() {
+        const data = filteredEvents;
+        const totalAtt = data.reduce((s, e) => s + e.Actual_Attendance, 0);
+        const totalExp = data.reduce((s, e) => s + e.Actual_Expense, 0);
+        const avgRating = (data.reduce((s, e) => s + e.Feedback_Rating, 0) / data.length).toFixed(2);
+        const avgAttRate = (data.reduce((s, e) => s + parseFloat(e.Attendance_Rate), 0) / data.length).toFixed(1);
+        const avgBudget = (data.reduce((s, e) => s + parseFloat(e.Budget_Utilization), 0) / data.length).toFixed(1);
+
+        animateValue('total-events', data.length);
+        animateValue('total-attendance', totalAtt);
+        document.getElementById('total-expense').textContent = 'Rs. ' + totalExp.toLocaleString('en-IN');
+        document.getElementById('avg-rating').innerHTML = avgRating + ' <small>/ 5.0</small>';
+        document.getElementById('attendance-rate').textContent = avgAttRate + '%';
+        document.getElementById('budget-util').textContent = avgBudget + '%';
+    }
+
+    function animateValue(id, target) {
+        const el = document.getElementById(id);
+        const start = parseInt(el.textContent.replace(/,/g, '')) || 0;
+        const duration = 800;
+        const startTime = performance.now();
+        function update(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(start + (target - start) * eased).toLocaleString('en-IN');
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    // ── Top Events ────────────────────────────────────────
+    function renderTopEvents() {
+        const container = document.getElementById('top-events');
+        const top5 = [...filteredEvents].sort((a, b) => b.Actual_Attendance - a.Actual_Attendance).slice(0, 5);
+        const maxAtt = top5[0]?.Actual_Attendance || 1;
+        container.innerHTML = top5.map((e, i) => `
+            <div class="top-event-row" style="animation-delay: ${i * 0.1}s">
+                <div class="top-event-rank">#${i + 1}</div>
+                <div class="top-event-info">
+                    <div class="top-event-name">${e.Event_Name}</div>
+                    <div class="top-event-meta">
+                        <span class="badge badge-${e.Event_Type.toLowerCase()}">${e.Event_Type}</span>
+                        <span><i class="fas fa-star" style="color: #f39c12"></i> ${e.Feedback_Rating}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(e.Actual_Attendance / maxAtt * 100)}%"></div>
+                    </div>
+                </div>
+                <div class="top-event-value">${e.Actual_Attendance.toLocaleString()}</div>
+            </div>
+        `).join('');
+    }
+
+    // ── Table ─────────────────────────────────────────────
+    function renderTable() {
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = filteredEvents.map(e => `
+            <tr>
+                <td><strong>${e.Event_Name}</strong></td>
+                <td><span class="badge badge-${e.Event_Type.toLowerCase()}">${e.Event_Type}</span></td>
+                <td>${e.Date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</td>
+                <td>${e.Actual_Attendance.toLocaleString()}</td>
+                <td>${e.Registrations.toLocaleString()}</td>
+                <td>Rs. ${e.Actual_Expense.toLocaleString('en-IN')}</td>
+                <td><span class="rating-pill">${e.Feedback_Rating} <i class="fas fa-star"></i></span></td>
+                <td><span class="rate-pill ${parseFloat(e.Attendance_Rate) >= 100 ? 'rate-good' : 'rate-warn'}">${e.Attendance_Rate}%</span></td>
+            </tr>
+        `).join('');
+    }
+
+    // ── Charts ────────────────────────────────────────────
+    function destroyChart(name) { if (charts[name]) { charts[name].destroy(); charts[name] = null; } }
+
+    function renderAllCharts() {
+        renderPieChart();
+        renderAttendanceBar();
+        renderBudgetChart('bar');
+        renderCostChart();
+        renderFeedbackChart();
+        renderTrendChart();
+        renderScatterChart();
+        renderMonthlyChart();
+        renderRadarChart();
+        renderSponsorChart();
+        renderDurationChart();
+        setupChartToggle();
+    }
+
+    function getTypeData(field) {
+        const types = {};
+        filteredEvents.forEach(e => {
+            if (!types[e.Event_Type]) types[e.Event_Type] = [];
+            types[e.Event_Type].push(e[field]);
+        });
+        return Object.entries(types).map(([k, v]) => ({
+            type: k, avg: v.reduce((a, b) => a + b, 0) / v.length, total: v.reduce((a, b) => a + b, 0)
+        }));
+    }
+
+    function renderPieChart() {
+        destroyChart('pie');
+        const data = getTypeData('Actual_Attendance');
+        charts.pie = new Chart(document.getElementById('typePieChart'), {
+            type: 'doughnut',
+            data: {
+                labels: data.map(d => d.type),
+                datasets: [{
+                    data: data.map(d => d.total),
+                    backgroundColor: data.map(d => COLORS[d.type].bg),
+                    borderColor: data.map(d => COLORS[d.type].border),
+                    borderWidth: 2, hoverOffset: 15,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 15, usePointStyle: true } },
+                    tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed.toLocaleString()} attendees` } }
+                },
+                cutout: '55%',
+                animation: { animateRotate: true, duration: 1000 }
+            }
+        });
+    }
+
+    function renderAttendanceBar() {
+        destroyChart('attBar');
+        const data = getTypeData('Actual_Attendance');
+        charts.attBar = new Chart(document.getElementById('attendanceBarChart'), {
+            type: 'bar',
+            data: {
+                labels: data.map(d => d.type),
+                datasets: [{
+                    label: 'Avg Attendance',
+                    data: data.map(d => Math.round(d.avg)),
+                    backgroundColor: data.map(d => COLORS[d.type].bg),
+                    borderColor: data.map(d => COLORS[d.type].border),
+                    borderWidth: 2, borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } },
+                animation: { duration: 800 }
+            }
+        });
+    }
+
+    function renderBudgetChart(type) {
+        destroyChart('budget');
+        const data = getTypeData('Budget');
+        const expData = getTypeData('Actual_Expense');
+        charts.budget = new Chart(document.getElementById('budgetChart'), {
+            type: type,
+            data: {
+                labels: data.map(d => d.type),
+                datasets: [
+                    { label: 'Avg Budget', data: data.map(d => Math.round(d.avg)), backgroundColor: 'rgba(52,152,219,0.6)', borderColor: '#3498db', borderWidth: 2, borderRadius: 6 },
+                    { label: 'Avg Expense', data: expData.map(d => Math.round(d.avg)), backgroundColor: 'rgba(231,76,60,0.6)', borderColor: '#e74c3c', borderWidth: 2, borderRadius: 6 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { usePointStyle: true } } },
+                scales: type === 'bar' ? { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } } : {},
+                animation: { duration: 800 }
+            }
+        });
+    }
+
+    function renderCostChart() {
+        destroyChart('cost');
+        const sorted = [...filteredEvents].sort((a, b) => parseInt(b.Cost_Per_Attendee) - parseInt(a.Cost_Per_Attendee)).slice(0, 10);
+        const avg = filteredEvents.reduce((s, e) => s + parseInt(e.Cost_Per_Attendee), 0) / filteredEvents.length;
+        charts.cost = new Chart(document.getElementById('costChart'), {
+            type: 'bar',
+            data: {
+                labels: sorted.map(e => e.Event_Name.length > 18 ? e.Event_Name.slice(0, 18) + '...' : e.Event_Name),
+                datasets: [{
+                    label: 'Cost/Attendee (Rs.)',
+                    data: sorted.map(e => parseInt(e.Cost_Per_Attendee)),
+                    backgroundColor: sorted.map(e => parseInt(e.Cost_Per_Attendee) > avg ? 'rgba(231,76,60,0.7)' : 'rgba(46,204,113,0.7)'),
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { grid: { color: 'rgba(0,0,0,0.05)' } }, y: { grid: { display: false } } }
+            }
+        });
+    }
+
+    function renderFeedbackChart() {
+        destroyChart('feedback');
+        const bins = [3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0];
+        const counts = bins.map((b, i) => {
+            const lo = i === 0 ? 0 : bins[i - 1];
+            return filteredEvents.filter(e => e.Feedback_Rating > lo && e.Feedback_Rating <= b).length;
+        });
+        charts.feedback = new Chart(document.getElementById('feedbackChart'), {
+            type: 'bar',
+            data: {
+                labels: bins.map(b => b.toFixed(2)),
+                datasets: [{
+                    label: 'Number of Events',
+                    data: counts,
+                    backgroundColor: 'rgba(155, 89, 182, 0.7)',
+                    borderColor: '#9b59b6', borderWidth: 2, borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { title: { display: true, text: 'Rating' } } }
+            }
+        });
+    }
+
+    function renderTrendChart() {
+        destroyChart('trend');
+        const sorted = [...filteredEvents].sort((a, b) => a.Date - b.Date);
+        charts.trend = new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+                labels: sorted.map(e => e.Date.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' })),
+                datasets: [{
+                    label: 'Attendance',
+                    data: sorted.map(e => e.Actual_Attendance),
+                    borderColor: '#9b59b6', backgroundColor: 'rgba(155,89,182,0.1)',
+                    borderWidth: 3, fill: true, tension: 0.3,
+                    pointBackgroundColor: '#9b59b6', pointRadius: 5, pointHoverRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { title: (items) => sorted[items[0].dataIndex].Event_Name } }
+                },
+                scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } },
+                interaction: { intersect: false, mode: 'index' }
+            }
+        });
+    }
+
+    function renderScatterChart() {
+        destroyChart('scatter');
+        const datasets = Object.keys(COLORS).map(type => ({
+            label: type,
+            data: filteredEvents.filter(e => e.Event_Type === type).map(e => ({ x: e.Registrations, y: e.Actual_Attendance })),
+            backgroundColor: COLORS[type].bg, borderColor: COLORS[type].border,
+            pointRadius: 7, pointHoverRadius: 10,
+        }));
+        const maxVal = Math.max(...filteredEvents.map(e => Math.max(e.Registrations, e.Actual_Attendance)));
+        datasets.push({
+            label: '100% Conversion', data: [{ x: 0, y: 0 }, { x: maxVal, y: maxVal }],
+            type: 'line', borderColor: 'rgba(0,0,0,0.2)', borderDash: [5, 5], pointRadius: 0, borderWidth: 2,
+        });
+        charts.scatter = new Chart(document.getElementById('scatterChart'), {
+            type: 'scatter',
+            data: { datasets },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } },
+                scales: {
+                    x: { title: { display: true, text: 'Registrations' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+                    y: { title: { display: true, text: 'Actual Attendance' }, grid: { color: 'rgba(0,0,0,0.05)' } }
+                }
+            }
+        });
+    }
+
+    function renderMonthlyChart() {
+        destroyChart('monthly');
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const counts = months.map((_, i) => filteredEvents.filter(e => e.Date.getMonth() === i).length);
+        charts.monthly = new Chart(document.getElementById('monthlyChart'), {
+            type: 'polarArea',
+            data: {
+                labels: months,
+                datasets: [{
+                    data: counts,
+                    backgroundColor: months.map((_, i) => `hsla(${i * 30}, 70%, 60%, 0.7)`),
+                    borderWidth: 1,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { r: { ticks: { stepSize: 1 } } }
+            }
+        });
+    }
+
+    function renderRadarChart() {
+        destroyChart('radar');
+        const types = Object.keys(COLORS);
+        const normalize = (arr) => { const max = Math.max(...arr); return arr.map(v => max ? (v / max * 100).toFixed(1) : 0); };
+        const metrics = ['Avg Attendance', 'Avg Budget', 'Avg Rating', 'Avg Sponsors', 'Avg Duration'];
+        const datasets = types.map(type => {
+            const events = filteredEvents.filter(e => e.Event_Type === type);
+            if (!events.length) return null;
+            const avg = (field) => events.reduce((s, e) => s + e[field], 0) / events.length;
+            return {
+                label: type,
+                data: [avg('Actual_Attendance') / 15, avg('Actual_Expense') / 2600, avg('Feedback_Rating') * 20, avg('Sponsor_Count') * 10, avg('Duration_Hours') * 5],
+                backgroundColor: COLORS[type].bg.replace('0.8', '0.15'),
+                borderColor: COLORS[type].border, borderWidth: 2, pointRadius: 4,
+            };
+        }).filter(Boolean);
+        charts.radar = new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: { labels: metrics, datasets },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } },
+                scales: { r: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.08)' } } }
+            }
+        });
+    }
+
+    function renderSponsorChart() {
+        destroyChart('sponsor');
+        charts.sponsor = new Chart(document.getElementById('sponsorChart'), {
+            type: 'bubble',
+            data: {
+                datasets: Object.keys(COLORS).map(type => ({
+                    label: type,
+                    data: filteredEvents.filter(e => e.Event_Type === type).map(e => ({
+                        x: e.Sponsor_Count, y: e.Feedback_Rating, r: e.Actual_Attendance / 100
+                    })),
+                    backgroundColor: COLORS[type].bg, borderColor: COLORS[type].border,
+                }))
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } }, tooltip: { callbacks: { label: ctx => `Sponsors: ${ctx.raw.x}, Rating: ${ctx.raw.y}, Size=Attendance` } } },
+                scales: {
+                    x: { title: { display: true, text: 'Sponsor Count' } },
+                    y: { title: { display: true, text: 'Feedback Rating' }, min: 3.5, max: 5 }
+                }
+            }
+        });
+    }
+
+    function renderDurationChart() {
+        destroyChart('duration');
+        charts.duration = new Chart(document.getElementById('durationChart'), {
+            type: 'scatter',
+            data: {
+                datasets: Object.keys(COLORS).map(type => ({
+                    label: type,
+                    data: filteredEvents.filter(e => e.Event_Type === type).map(e => ({ x: e.Duration_Hours, y: e.Actual_Attendance })),
+                    backgroundColor: COLORS[type].bg, borderColor: COLORS[type].border,
+                    pointRadius: 8, pointHoverRadius: 11,
+                }))
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } },
+                scales: {
+                    x: { title: { display: true, text: 'Duration (Hours)' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+                    y: { title: { display: true, text: 'Attendance' }, grid: { color: 'rgba(0,0,0,0.05)' } }
+                }
+            }
+        });
+    }
+
+    // ── Chart Type Toggle ─────────────────────────────────
+    function setupChartToggle() {
+        document.querySelectorAll('.btn-sm[data-chart="budgetChart"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.btn-sm[data-chart="budgetChart"]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderBudgetChart(btn.dataset.type);
+            });
+        });
+    }
+    </script>
+</body>
+</html>
